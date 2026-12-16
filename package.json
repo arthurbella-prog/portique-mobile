@@ -1,0 +1,20 @@
+{
+  "name": "portique-mobile",
+  "version": "3.1.0",
+  "description": "Portique Mobile : calcul des structures (CDS) et éléments finis (MEF) — ENSPY, groupe 13. Développeur : BELLA EKANI Arthur.",
+  "private": true,
+  "scripts": {
+    "preparer": "python preparer.py",
+    "sync": "npx cap sync android",
+    "apk": "npx cap sync android && cd android && gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/filesystem": "^7.1.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  }
+}

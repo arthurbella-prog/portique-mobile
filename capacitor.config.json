@@ -1,0 +1,7 @@
+{
+  "appId": "cm.enspy.portique",
+  "appName": "Portique",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
