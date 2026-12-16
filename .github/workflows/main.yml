@@ -1,0 +1,40 @@
+name: APK Portique
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decompresser le projet mobile
+        run: |
+          ZIP=$(ls *.zip | head -n 1)
+          echo "Archive : $ZIP"
+          mkdir -p construction && unzip -q "$ZIP" -d construction
+          DOSSIER=$(dirname "$(find construction -name capacitor.config.json -not -path '*/android/*' | head -n 1)")
+          echo "Projet : $DOSSIER"
+          echo "PROJET=$DOSSIER" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - name: Construire l'APK
+        run: |
+          cd "$PROJET"
+          npm install
+          npx cap sync android
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/Portique-3.1.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: Portique-APK, path: Portique-3.1.apk }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Portique 3.1 - APK Android (construction ${{ github.run_number }})
+          body: "Telechargez Portique-3.1.apk sur le telephone, ouvrez-le et autorisez l'installation."
+          files: Portique-3.1.apk
